@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lee's Bakery</title>
+</head>
+<style>
+    .h1{
+        font-family: 'Times New Roman', Times, serif;
+    }
+    .body{
+        background-image: url(Background.jpg);
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+    .menu {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        margin: 20px 0;
+    }
+    .big_div {
+        padding: 15px;
+        width: 250px;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 8px 8px 10px rgba(0, 0, 0, 0.35);
+        transition: transform 0.15s ease;
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+    }
+    .big_div:hover {
+        transform: scale(1.10); 
+    }
+    .food_image img {
+        max-width: 100%;
+        height: 150px;
+        border-radius: 8px;
+    }
+    button {
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+        border-radius: 8px;
+        border: none;
+        background-color: #ff9aa2;
+        color: white;
+        font-weight: bold;
+    }
+    button:hover {
+        background-color: #ff7b85;
+    }
+    #receipt-container {
+        display: none; 
+        padding: 20px;
+        border: 2px dashed #333;
+        max-width: 400px;
+        border-radius: 8px;
+        background-color: #f9f9f9;
+    }
+</style>
+<body>
+    <div id="store">
+        <H1>Lee's Bakery</H1>
+        <span>Welcome to Lee's Bakery, a place filled with your favourite baked treats. 
+        We have a wide selection of items for you to choose:</span>
+        <br>
+        <br>
+        <div class="menu">
+            <div class="big_div"> 
+                <input type="radio" id="Cupcake" name="food" value="Cupcake">
+                <div class="food_image"> <img src="Cupcake.jpg" alt="Cupcake"></div>
+                <div class="food_description">
+                    <div class="food_label"> <h2>Cupcake</h2></div>
+                    A small but sweet pastry that excites your tastes buds
+                </div>
+            </div>
+
+            <div class="big_div"> 
+                <input type="radio" id="Brownies" name="food" value="Brownies">
+                <div class="food_image"> <img src="Brownies.jpg" alt="Delicous, mouth watering brownies">
+                    <div class="food_label"><h2>Brownies</h2></div>
+                </div>
+                <div class="food_description">A bite-sized baked treat with liquid chocolate drizzled on
+                     top of it</div>
+            </div>
+
+            <div class="big_div"> 
+                <input type="radio" id="Cookies" name="food" value="Cookies">
+                <div class="food_image"><img src="Cookies.jpg" alt="Chocolate chip cookies">
+                    <div class="food_label"><h2>Chocolate-Chip Cookies</h2></div>
+                </div>
+                <div class="food_description">
+                    Freshly baked Chocolate chip cookies which will sweeten your mood
+                </div>
+            </div>
+        </div>
+        <button id="submit_button" onclick="chooseFood()">Choose what you'd like to order!</button>
+    </div>
+
+    <div id="receipt-container">
+        <h1>Order Confirmation</h1>
+        <h4>You have successfully placed your order! Here is your receipt:</h4>
+        <p><strong>What you ordered:</strong> <span id="ordered-item"></span></p>
+        <p><strong>Price:$300JMD</strong></p>
+        <p><strong>If anything goes wrong call: 876-538-1012</strong></p>
+    </div>
+</body>
+<script>
+    function chooseFood() {
+        let food_choices = document.getElementsByName("food");
+        let selectedFood = null;
+
+        
+        for(let i = 0; i < food_choices.length; i++) {
+            if(food_choices[i].checked) {
+                selectedFood = food_choices[i].value;
+                break;
+            }
+        }
+
+       
+        if (selectedFood === null) {
+            alert("Please select a treat before ordering!");
+            return; 
+        }
+
+        // Hide store and show receipt
+        document.getElementById("store").style.display = "none";
+        document.getElementById("receipt-container").style.display = "block";
+        document.getElementById("ordered-item").innerText = selectedFood;
+    }
+</script>
+</html>
